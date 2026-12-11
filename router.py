@@ -610,7 +610,7 @@ async def legacy_computercraft_frame(
     user=Depends(get_current_user),
 ):
     """Redirect the shipped legacy CC client to the ComputerCraft module."""
-    target = f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/frame"
+    target = f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/frame"  # module-graph: allow (old CC clients)
     if request.url.query:
         target = f"{target}?{request.url.query}"
     return RedirectResponse(target, status_code=307)
@@ -626,7 +626,7 @@ async def stream_audio(
     """Pipes extracted audio (MP3) on-the-fly using FFmpeg without taking storage."""
     if request.query_params.get("format") or "time" in request.query_params:
         target = (
-            f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/audio"
+            f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/audio"  # module-graph: allow (old CC clients)
         )
         return RedirectResponse(f"{target}?{request.url.query}", status_code=307)
     video = await VideoService.get_video(db, video_id)
