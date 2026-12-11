@@ -18,7 +18,7 @@ from app.core.module_types import (
     IntegrationResource,
 )
 from app.core.task_dispatch import dispatch_tracked_async
-from app.core.ytdlp_pipeline import is_youtube_playlist_url
+from app.lib.ytdlp import is_youtube_playlist_url
 from app.modules.video_archiver.models import ArchivedVideo
 from app.modules.video_archiver.providers import PlatformRegistry
 from app.modules.video_archiver.tasks import download_video_task

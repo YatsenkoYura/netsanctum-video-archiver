@@ -17,11 +17,12 @@ from app.core.scheduler import celery_app
 from app.core.secret_values import decrypt_secret_value
 from app.core.storage import file_size_sha256, get_storage
 from app.core.task_dispatch import dispatch_tracked_sync
-from app.core.ytdlp_pipeline import (
+from app.lib.ytdlp import (
     YtDlpErrorKind,
     YtDlpPipelineError,
     error_status,
     extract_info,
+    get_ytdlp_settings,
     is_youtube_single_video_url,
 )
 from app.modules.system.settings.models import Setting
@@ -675,7 +676,9 @@ def fetch_video_comments_task(
         logger.warning("Comment fetch failed for %s: %s", video_id, error_status(exc))
         if exc.kind in {YtDlpErrorKind.NETWORK, YtDlpErrorKind.RATE_LIMITED}:
             countdown = (
-                settings.YOUTUBE_YTDLP_BACKOFF_SECONDS if exc.kind is YtDlpErrorKind.RATE_LIMITED else 60
+                get_ytdlp_settings().YOUTUBE_YTDLP_BACKOFF_SECONDS
+                if exc.kind is YtDlpErrorKind.RATE_LIMITED
+                else 60
             )
             raise self.retry(exc=exc, countdown=countdown)
         return f"Comments unavailable: {error_status(exc)}"

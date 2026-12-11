@@ -109,7 +109,7 @@
                 </svg>
             </button>{% endif %}
             {% if youtube_source_available and not package_mode %}
-            <button onclick="window.location.href='/youtube/dashboard'" title="YouTube"
+            <button onclick="window.location.href='{{ youtube_dashboard_url }}'" title="YouTube"
                     class="p-3 transition-all border border-transparent hover:bg-red-950/40 text-zinc-400 hover:text-red-400 flex items-center justify-center">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
@@ -1507,6 +1507,7 @@
             const video = await resp.json();
             currentVideo = video;
             player.dataset.persistentModule = 'video_archiver';
+            player.dataset.persistentKind = 'Video Archive';
             player.dataset.persistentTitle = video.title;
             player.dataset.persistentChannel = video.channel_name || '';
             player.dataset.artwork = video.thumbnail_path
@@ -2270,6 +2271,7 @@
             const resp = await fetch(`/api/video-archiver/videos/${pathSegment(videoId)}`);
             const video = await resp.json();
             player.dataset.persistentModule = 'video_archiver';
+            player.dataset.persistentKind = 'Video Archive';
             player.dataset.persistentTitle = video.title;
             player.dataset.persistentChannel = video.channel_name || '';
             player.dataset.artwork = video.thumbnail_path
@@ -2935,9 +2937,9 @@
     function bindVideoEvents(videoId) {
         const video = document.getElementById(videoId);
         if (!video) return;
-        video._archivePageBindings?.abort();
+        video._pageBindings?.abort();
         const archivePageBindings = new AbortController();
-        video._archivePageBindings = archivePageBindings;
+        video._pageBindings = archivePageBindings;
         const pageSignal = archivePageBindings.signal;
         const container = video.closest('.custom-video-player') || video.parentElement;
         const progressBar = container.querySelector('.progress-bar');

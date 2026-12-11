@@ -90,7 +90,7 @@ async def video_dashboard(
     """Render the main Video Archiver Dashboard."""
     package_id = request.query_params.get("package_id")
     package_scope, _ = _video_package_scope(package_id)
-    youtube_source_available = module_registry.has_integration("youtube.video_source.v1")
+    youtube_source = module_registry.integration_provider("youtube.video_source.v1")
     return templates.TemplateResponse(
         request,
         "video_dashboard.html",
@@ -99,7 +99,8 @@ async def video_dashboard(
             "lang": lang,
             "package_mode": bool(package_id),
             "package_scope": package_scope,
-            "youtube_source_available": youtube_source_available,
+            "youtube_source_available": youtube_source is not None,
+            "youtube_dashboard_url": youtube_source[0].spec.dashboard_url if youtube_source else None,
         },
     )
 

@@ -13,9 +13,9 @@ from pathlib import Path
 
 from sqlalchemy import or_, select, update
 
-from app.core.config import get_settings
 from app.core.database import SyncSessionLocal
 from app.core.storage import LocalStorage, StorageInterface, get_storage
+from app.modules.video_archiver.config import get_video_settings
 from app.modules.video_archiver.models import ArchivedVideo
 
 logger = logging.getLogger(__name__)
@@ -300,7 +300,7 @@ def optimize_video(
     new_storage_path = None
     new_object_owned_by_db = False
     try:
-        configured_workdir = get_settings().VIDEO_COMPRESSION_WORKDIR.strip()
+        configured_workdir = get_video_settings().VIDEO_COMPRESSION_WORKDIR.strip()
         if configured_workdir:
             workdir = Path(configured_workdir)
         elif isinstance(storage, LocalStorage):

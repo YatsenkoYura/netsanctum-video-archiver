@@ -17,6 +17,8 @@ MODULE = ModuleSpec(
     title_en="Video Archive",
     title_ru="Видеоархив",
     dashboard_url="/video-archiver/dashboard",
+    in_place_paths=("/video-archiver/dashboard",),
+    icon="▶",
     order=20,
     router="app.modules.video_archiver.router:router",
     models="app.modules.video_archiver.models",
@@ -108,6 +110,7 @@ MODULE = ModuleSpec(
             request_model="app.contracts.search_documents_v1:SearchDocumentsRequest",
             result_model="app.contracts.search_documents_v1:SearchDocumentsResult",
             description="Publish archived video metadata to the private search index.",
+            source_tables=("archived_videos",),
             effects=IntegrationEffects(effect=IntegrationEffect.READ, idempotent=True),
         ),
         IntegrationSpec(
