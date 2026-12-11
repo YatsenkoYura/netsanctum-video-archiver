@@ -625,9 +625,7 @@ async def stream_audio(
 ):
     """Pipes extracted audio (MP3) on-the-fly using FFmpeg without taking storage."""
     if request.query_params.get("format") or "time" in request.query_params:
-        target = (
-            f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/audio"  # module-graph: allow (old CC clients)
-        )
+        target = f"/api/computercraft/modules/video_archiver/items/{urllib.parse.quote(video_id, safe='')}/audio"  # module-graph: allow (old CC clients)
         return RedirectResponse(f"{target}?{request.url.query}", status_code=307)
     video = await VideoService.get_video(db, video_id)
     if not video.file_path:
